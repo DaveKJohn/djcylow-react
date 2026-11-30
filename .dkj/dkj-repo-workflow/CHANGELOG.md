@@ -2,7 +2,27 @@
 
 ## [Unreleased]
 
-**4 / 17 minor entries** <!-- pending-tally -->
+**4 / 18 minor entries** <!-- pending-tally -->
+
+### DEPLOY: fix/190-migrate-plugin-names · 20261130-205809Z
+
+This repo now uses the plugin names of dkj-marketplace v8.0.0: `dkj-repo-workflow`, `dkj-repo-workflow-dkj` and `dkj-specialists-alpha`, with the workflow folder at `.dkj/dkj-repo-workflow/` and the specialists seam at `.dkj/dkj-specialists/`. Before this, both `@`-imports in `CLAUDE.md` pointed at a plugin folder that no longer exists, so sessions here ran without the workflow's rules. On each machine, after the merge: `claude plugin install dkj-repo-workflow@dkj-marketplace --scope project`, the same for `dkj-repo-workflow-dkj` and `dkj-specialists-alpha`.
+
+**Score:** 2
+
+#### What makes this deploy extra special
+
+N/A -- workflow tooling only; the website does not change.
+
+**Score:** N/A
+
+#### Pull Request
+
+Migrate to the v7/v8 plugin names
+
+[PR #191](https://github.com/DaveKJohn/djcylow-react/pull/191)
+
+---
 
 ### DEPLOY: fix/186-source-branch-prefixes · 20261107-193753Z
 
