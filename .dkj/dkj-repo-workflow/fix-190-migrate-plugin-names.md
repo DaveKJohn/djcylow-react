@@ -39,21 +39,34 @@
 
 ### PLAN
 
+- [x] Move to the plugin names of dkj-marketplace v7.0.0 (`dkj-policy` -> `dkj-repo-workflow`, `dkj-solutions` -> `dkj-repo-workflow-dkj`) and v8.0.0 (`dkj-subagents-alpha` -> `dkj-specialists-alpha`), the last consumer on the old names (DKJ-Solutions/dkj-marketplace#4618, step 4). Measured on `main` (e566a3f): both constitution imports in `CLAUDE.md` resolved to nothing, so every session here ran without the workflow's rules, silently. Settles #189 too.
+
 ### CREATE
 
-- [ ] TODO: the first step of this branch
+- [x] `adopt-workflow-folder.ps1 -Apply` (v8.0.0): `.dkj/dkj-policy/` -> `.dkj/dkj-repo-workflow/` in one `git mv`; `scripts/repo-config.ps1` (4 paths), the PR template and both `CLAUDE.md` imports repointed.
+- [x] `migrate-team-family.ps1 -Apply` (v8.0.0): the seam `.claude/specialists/` (only `always-on-baseline.json` since the clean slate) -> `.dkj/dkj-specialists/`, `Get-RosterPath` repointed, the `enabledPlugins` key renamed.
+- [x] `.claude/settings.json`: `dkj-policy@` -> `dkj-repo-workflow@`, `dkj-solutions@` -> `dkj-repo-workflow-dkj@` (no permission pattern named either).
+- [x] `Get-MojibakePaths` scans `.dkj/dkj-repo-workflow` first; the two older folder names stay scanned.
+- [x] Statusline shim deleted and re-placed by `adopt-statusline.ps1 -Apply`, so it looks for `dkj-repo-workflow@` (dkj-marketplace#4252).
+- [~] `branch-entry.yml` and `always-on-budget.yml` stay at `@main`: their own header says that is deliberate here.
 
 ### TEST
 
+- [x] `migrate-team-family.ps1` ends with `[OK] every '@'-import in CLAUDE.md and the roster resolves`.
+- [x] `check-always-on-budget.ps1`: 15,265 B against 100,000 B, `[OK]` (the path grew because the imports resolve again).
+
 ### DEPLOY: fix/190-migrate-plugin-names
 
-**Score:**
+This repo now uses the plugin names of dkj-marketplace v8.0.0: `dkj-repo-workflow`, `dkj-repo-workflow-dkj` and `dkj-specialists-alpha`, with the workflow folder at `.dkj/dkj-repo-workflow/` and the specialists seam at `.dkj/dkj-specialists/`. Before this, both `@`-imports in `CLAUDE.md` pointed at a plugin folder that no longer exists, so sessions here ran without the workflow's rules. On each machine, after the merge: `claude plugin install dkj-repo-workflow@dkj-marketplace --scope project`, the same for `dkj-repo-workflow-dkj` and `dkj-specialists-alpha`.
+
+**Score:** 2
 
 #### What makes this deploy extra special
 
-**Score:**
+N/A -- workflow tooling only; the website does not change.
+
+**Score:** N/A
 
 #### Pull Request
 
 Migrate to the v7/v8 plugin names
-

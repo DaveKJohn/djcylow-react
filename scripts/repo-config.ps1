@@ -114,7 +114,7 @@ function Get-TestCommands {
 #
 # Er is bewust GEEN Get-RosterFormat: de check is format-agnostisch (hij zoekt per
 # '<groep>-<id>'-token in de tekst) en werkt dus of het roster nu een tabel of een lijst is.
-$script:RosterPath = '.claude\specialists\SPECIALISTS.md'
+$script:RosterPath = '.dkj/dkj-specialists/SPECIALISTS.md'
 
 function Get-RosterPath {
     <# Repo-root-relatief pad naar het bestand met het roster (specialisten-tabel/lijst). #>
@@ -227,9 +227,10 @@ function Get-MojibakePaths {
     # already been copied twice.
     # -Recurse covers the folder's scaffolded docs and the audience notes that moved in here on
     # August 16, 2026. The development notes did NOT move -- the block below still covers those.
-    # '.dkj/dkj-policy' leads since DKJ-Solutions/dkj-marketplace#3870 (this repo moved under #183,
-    # November 7, 2026); the root 'dkj-policy' stays scanned for a checkout that has not moved yet.
-    foreach ($workflowFolderName in @('.dkj/dkj-policy', 'dkj-policy')) {
+    # '.dkj/dkj-repo-workflow' leads since DKJ-Solutions/dkj-marketplace#4209 (this repo moved under #190,
+    # November 30, 2026); before it '.dkj/dkj-policy' led since DKJ-Solutions/dkj-marketplace#3870 (#183,
+    # November 7, 2026). Both older names stay scanned for a checkout that has not moved yet.
+    foreach ($workflowFolderName in @('.dkj/dkj-repo-workflow', '.dkj/dkj-policy', 'dkj-policy')) {
         $workflowDir = Join-Path $RepoRoot $workflowFolderName
         if (Test-Path -LiteralPath $workflowDir) {
             $paths += @(Get-ChildItem -LiteralPath $workflowDir -Recurse -Filter '*.md' -File |
@@ -318,7 +319,7 @@ function Get-MojibakePaths {
 # content, so it is simply the last section of the slot. Merging them also removed four cross-references
 # the two pages needed to introduce each other, and left a consumer with one file to mirror instead of two.
 # 2026-09-28: de map heet sindsdien dkj-policy/ en de pagina history.md, zoals bij de andere consumers
-$script:ReleaseHistoryPath = '.dkj/dkj-policy/releases/history.md'
+$script:ReleaseHistoryPath = '.dkj/dkj-repo-workflow/releases/history.md'
 
 function Get-ReleaseHistoryPath {
     <# Repo-root-relative path to the file that lists every release this repo has cut. #>
@@ -454,7 +455,7 @@ function Get-ReleaseNotesGrouping {
 # git mv naar contributing-davekjohn/releases/changelog/ en .../github/ resolven beide roots nu vanzelf
 # op hun berekende default; net als hierboven bij audience/ hoeft er voor geen van beide iets in dit
 # bestand gedeclareerd te worden.
-$script:ReleaseNoteRoot = '.dkj/dkj-policy/releases/audience'
+$script:ReleaseNoteRoot = '.dkj/dkj-repo-workflow/releases/audience'
 
 function Get-ReleaseNoteRoot {
     <# Root-relatieve map van het handgeschreven release-document. Hier workflow-davekjohn/releases/audience. #>
@@ -754,7 +755,7 @@ function Get-ReleaseAudienceTier {
 # default -- and recreate a root releases/ directory the August 27, 2026 move above just emptied. The
 # other two generated roots (changelog/, github/) need no statement: their defaults stopped branching on
 # the source at #914 and already point into this folder.
-$script:ReleaseInternalNotesRoot = '.dkj/dkj-policy/releases/internal'
+$script:ReleaseInternalNotesRoot = '.dkj/dkj-repo-workflow/releases/internal'
 
 function Get-ReleaseInternalNotesRoot {
     <# Repo-root-relative directory the generated internal (tier 1) note is written into. #>
@@ -776,7 +777,7 @@ function Get-ReleaseInternalNotesRoot {
 # than from the repo root, because that is where the fold pastes it. new-branch composes the branch
 # document's guidance from this very seam, so a writer is told the right thing without having to know it,
 # and check-plugin-integrity validates each entry's links against the same resolved location.
-$script:ChangelogPath = '.dkj/dkj-policy/CHANGELOG.md'
+$script:ChangelogPath = '.dkj/dkj-repo-workflow/CHANGELOG.md'
 
 function Get-ChangelogPath {
     <# Repo-root-relative path to the changelog the fold writes into and the cut empties. #>

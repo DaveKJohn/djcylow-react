@@ -97,9 +97,9 @@
     }
   },
   "enabledPlugins": {
-    "dkj-solutions@dkj-marketplace": true,
-    "dkj-policy@dkj-marketplace": true,
-    "dkj-subagents-alpha@dkj-marketplace": true,
+    "dkj-repo-workflow-dkj@dkj-marketplace": true,
+    "dkj-repo-workflow@dkj-marketplace": true,
+    "dkj-specialists-alpha@dkj-marketplace": true,
     "figma@claude-plugins-official": true
   },
   "statusLine": {
